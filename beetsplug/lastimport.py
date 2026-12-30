@@ -151,7 +151,7 @@ def import_lastfm(lib: Library, log: Logger) -> None:
                 unknown_total += unknown
                 break
             log.error("ERROR: unable to read page #{}", page_current + 1)
-            if retry < retry_limit:
+            if retry + 1 < retry_limit:
                 log.info(
                     "Retrying page #{}... ({}/{} retry)",
                     page_current + 1,
@@ -160,9 +160,8 @@ def import_lastfm(lib: Library, log: Logger) -> None:
                 )
             else:
                 log.error(
-                    "FAIL: unable to fetch page #{}, ",
-                    "tried {} times",
-                    page_current,
+                    "FAIL: unable to fetch page #{}, tried {} times",
+                    page_current + 1,
                     retry + 1,
                 )
         page_current += 1
